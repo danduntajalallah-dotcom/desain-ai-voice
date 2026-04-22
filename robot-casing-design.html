@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desain Casing Robot AI Voice</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0f1117;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 30px;
+  }
+  h1 {
+    text-align: center;
+    color: #4fc3f7;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 40px;
+    font-size: 0.9rem;
+  }
+  .layout {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .panel {
+    background: #1a1d27;
+    border: 1px solid #2a2d3e;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .panel h2 {
+    color: #4fc3f7;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ───────── COMPONENT TABLE ───────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 8px;
+  }
+  th {
+    background: #252836;
+    color: #4fc3f7;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #252836;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+  .badge-head  { background:#1565c0; color:#90caf9; }
+  .badge-body  { background:#2e7d32; color:#a5d6a7; }
+  .badge-base  { background:#6a1b9a; color:#ce93d8; }
+  .badge-extra { background:#e65100; color:#ffcc80; }
+
+  /* ───────── DIMENSIONS ───────── */
+  .dims {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .dim-card {
+    background: #252836;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
+  .dim-card .label { color:#888; font-size:0.75rem; }
+  .dim-card .value { color:#fff; font-size:1rem; font-weight:bold; }
+
+  /* ───────── PRINT NOTES ───────── */
+  .notes { list-style: none; }
+  .notes li {
+    padding: 6px 0;
+    border-bottom: 1px solid #252836;
+    font-size: 0.85rem;
+    padding-left: 14px;
+    position: relative;
+  }
+  .notes li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #4fc3f7;
+  }
+  .notes li:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<h1>DESAIN CASING ROBOT AI VOICE</h1>
+<p class="subtitle">Berdasarkan komponen: XIAO ESP32 · Mikrofon · Speaker · OLED Display</p>
+
+<div class="layout">
+
+  <!-- ══════════ SVG ROBOT VIEW ══════════ -->
+  <div class="panel" style="min-width:520px;">
+    <h2>Tampak Depan &amp; Samping</h2>
+    <svg width="500" height="580" viewBox="0 0 500 580" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="gHead" cx="50%" cy="40%">
+          <stop offset="0%" stop-color="#e8eaf6"/>
+          <stop offset="100%" stop-color="#b0bec5"/>
+        </radialGradient>
+        <radialGradient id="gBody" cx="50%" cy="30%">
+          <stop offset="0%" stop-color="#cfd8dc"/>
+          <stop offset="100%" stop-color="#90a4ae"/>
+        </radialGradient>
+        <radialGradient id="gBase" cx="50%" cy="30%">
+          <stop offset="0%" stop-color="#bdbdbd"/>
+          <stop offset="100%" stop-color="#757575"/>
+        </radialGradient>
+        <radialGradient id="glowEye" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#80d8ff"/>
+          <stop offset="100%" stop-color="#0091ea"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+        </filter>
+      </defs>
+
+      <!-- ── FRONT VIEW (left) ── -->
+      <text x="120" y="28" text-anchor="middle" fill="#4fc3f7" font-size="13" font-family="monospace">TAMPAK DEPAN</text>
+
+      <!-- Headphone arc left -->
+      <path d="M 58,110 Q 58,58 120,58" stroke="#80d8ff" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- Headphone arc right -->
+      <path d="M 182,110 Q 182,58 120,58" stroke="#80d8ff" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- Headphone ear left -->
+      <ellipse cx="55" cy="118" rx="12" ry="16" fill="#80d8ff" filter="url(#softShadow)"/>
+      <!-- Headphone ear right -->
+      <ellipse cx="185" cy="118" rx="12" ry="16" fill="#80d8ff" filter="url(#softShadow)"/>
+
+      <!-- Head body -->
+      <rect x="65" y="68" width="110" height="100" rx="22" ry="22"
+            fill="url(#gHead)" filter="url(#softShadow)"/>
+
+      <!-- Screen bezel (black face) -->
+      <rect x="72" y="78" width="96" height="80" rx="14" fill="#111" />
+
+      <!-- Left Eye (OLED) -->
+      <rect x="82" y="92" width="32" height="24" rx="8" fill="url(#glowEye)" filter="url(#glow)"/>
+      <!-- Right Eye (OLED) -->
+      <rect x="126" y="92" width="32" height="24" rx="8" fill="url(#glowEye)" filter="url(#glow)"/>
+
+      <!-- Camera dot top center -->
+      <circle cx="120" cy="84" r="4" fill="#444"/>
+      <circle cx="120" cy="84" r="2" fill="#222"/>
+
+      <!-- Microphone label -->
+      <rect x="100" y="130" width="40" height="14" rx="4" fill="#263238" opacity="0.9"/>
+      <text x="120" y="141" text-anchor="middle" fill="#80cbc4" font-size="8" font-family="monospace">MIC</text>
+
+      <!-- Neck connector -->
+      <rect x="108" y="168" width="24" height="16" rx="4" fill="#90a4ae"/>
+
+      <!-- Body -->
+      <rect x="70" y="184" width="100" height="85" rx="18" fill="url(#gBody)" filter="url(#softShadow)"/>
+
+      <!-- Speaker grille on body -->
+      <rect x="82" y="196" width="76" height="38" rx="6" fill="#78909c"/>
+      <!-- Speaker dots grid -->
+      <g fill="#455a64">
+        <circle cx="96"  cy="206" r="2.5"/><circle cx="106" cy="206" r="2.5"/>
+        <circle cx="116" cy="206" r="2.5"/><circle cx="126" cy="206" r="2.5"/>
+        <circle cx="136" cy="206" r="2.5"/><circle cx="146" cy="206" r="2.5"/>
+        <circle cx="96"  cy="215" r="2.5"/><circle cx="106" cy="215" r="2.5"/>
+        <circle cx="116" cy="215" r="2.5"/><circle cx="126" cy="215" r="2.5"/>
+        <circle cx="136" cy="215" r="2.5"/><circle cx="146" cy="215" r="2.5"/>
+        <circle cx="96"  cy="224" r="2.5"/><circle cx="106" cy="224" r="2.5"/>
+        <circle cx="116" cy="224" r="2.5"/><circle cx="126" cy="224" r="2.5"/>
+        <circle cx="136" cy="224" r="2.5"/><circle cx="146" cy="224" r="2.5"/>
+      </g>
+      <!-- Speaker label -->
+      <text x="120" y="244" text-anchor="middle" fill="#b0bec5" font-size="8" font-family="monospace">SPEAKER</text>
+
+      <!-- USB-C port on body bottom -->
+      <rect x="111" y="262" width="18" height="7" rx="3" fill="#546e7a"/>
+      <text x="120" y="280" text-anchor="middle" fill="#78909c" font-size="7" font-family="monospace">USB-C</text>
+
+      <!-- Left Leg -->
+      <rect x="80" y="275" width="30" height="50" rx="10" fill="url(#gBody)" filter="url(#softShadow)"/>
+      <!-- Right Leg -->
+      <rect x="130" y="275" width="30" height="50" rx="10" fill="url(#gBody)" filter="url(#softShadow)"/>
+
+      <!-- LED strip on legs -->
+      <rect x="83" y="296" width="24" height="5" rx="2" fill="#80d8ff" opacity="0.8" filter="url(#glow)"/>
+      <rect x="133" y="296" width="24" height="5" rx="2" fill="#80d8ff" opacity="0.8" filter="url(#glow)"/>
+
+      <!-- Base platform -->
+      <rect x="55" y="325" width="130" height="28" rx="14" fill="url(#gBase)" filter="url(#softShadow)"/>
+      <!-- Base LED ring -->
+      <rect x="60" y="346" width="120" height="5" rx="2" fill="#80d8ff" opacity="0.6" filter="url(#glow)"/>
+
+      <!-- Labels with arrows (front) -->
+      <!-- Headphone -->
+      <line x1="50" y1="118" x2="20" y2="100" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="16" y="96" text-anchor="end" fill="#4fc3f7" font-size="9" font-family="monospace">HEADPHONE</text>
+      <!-- Camera -->
+      <line x1="120" y1="80" x2="120" y2="42" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="120" y="38" text-anchor="middle" fill="#4fc3f7" font-size="9" font-family="monospace">KAMERA (opsional)</text>
+      <!-- Eyes -->
+      <line x1="185" y1="104" x2="215" y2="94" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="218" y="92" fill="#4fc3f7" font-size="9" font-family="monospace">OLED 0.96"</text>
+      <!-- Mic -->
+      <line x1="140" y1="137" x2="215" y2="140" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="218" y="143" fill="#4fc3f7" font-size="9" font-family="monospace">MIKROFON</text>
+      <!-- Speaker -->
+      <line x1="158" y1="215" x2="215" y2="215" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="218" y="219" fill="#4fc3f7" font-size="9" font-family="monospace">SPEAKER</text>
+      <!-- XIAO -->
+      <line x1="158" y1="252" x2="215" y2="260" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="218" y="264" fill="#4fc3f7" font-size="9" font-family="monospace">XIAO ESP32</text>
+      <!-- LED -->
+      <line x1="83" y1="299" x2="40" y2="310" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="36" y="314" text-anchor="end" fill="#4fc3f7" font-size="9" font-family="monospace">LED STRIP</text>
+      <!-- Base -->
+      <line x1="120" y1="353" x2="120" y2="378" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="120" y="387" text-anchor="middle" fill="#4fc3f7" font-size="9" font-family="monospace">BASE PLATFORM</text>
+
+      <!-- ── SIDE VIEW (right) ── -->
+      <text x="390" y="28" text-anchor="middle" fill="#4fc3f7" font-size="13" font-family="monospace">TAMPAK SAMPING</text>
+
+      <!-- Side head -->
+      <rect x="340" y="68" width="90" height="100" rx="22" fill="url(#gHead)" filter="url(#softShadow)"/>
+      <!-- Side screen -->
+      <rect x="348" y="78" width="74" height="80" rx="12" fill="#111"/>
+      <!-- One eye visible -->
+      <rect x="358" y="92" width="32" height="24" rx="8" fill="url(#glowEye)" filter="url(#glow)"/>
+
+      <!-- Side headphone -->
+      <ellipse cx="340" cy="118" rx="12" ry="16" fill="#80d8ff" filter="url(#softShadow)"/>
+      <path d="M 340,102 Q 340,58 385,58 Q 430,58 430,102" stroke="#80d8ff" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="430" cy="110" rx="12" ry="16" fill="#80d8ff" filter="url(#softShadow)"/>
+
+      <!-- Side neck -->
+      <rect x="373" y="168" width="24" height="16" rx="4" fill="#90a4ae"/>
+
+      <!-- Side body - show depth -->
+      <rect x="345" y="184" width="80" height="85" rx="18" fill="url(#gBody)" filter="url(#softShadow)"/>
+      <!-- Battery indicator side -->
+      <rect x="355" y="200" width="12" height="55" rx="4" fill="#546e7a"/>
+      <rect x="357" y="202" width="8" height="40" rx="3" fill="#80d8ff" opacity="0.7"/>
+      <text x="361" y="265" text-anchor="middle" fill="#80d8ff" font-size="7" font-family="monospace">BAT</text>
+
+      <!-- XIAO board visible side -->
+      <rect x="375" y="205" width="40" height="28" rx="4" fill="#1a237e"/>
+      <rect x="377" y="207" width="36" height="24" rx="3" fill="#283593"/>
+      <text x="395" y="222" text-anchor="middle" fill="#90caf9" font-size="7" font-family="monospace">XIAO</text>
+
+      <!-- Side legs -->
+      <rect x="355" y="275" width="25" height="50" rx="10" fill="url(#gBody)" filter="url(#softShadow)"/>
+      <rect x="390" y="275" width="25" height="50" rx="10" fill="url(#gBody)" filter="url(#softShadow)"/>
+
+      <!-- Side base -->
+      <rect x="330" y="325" width="110" height="28" rx="14" fill="url(#gBase)" filter="url(#softShadow)"/>
+      <rect x="335" y="346" width="100" height="5" rx="2" fill="#80d8ff" opacity="0.6" filter="url(#glow)"/>
+
+      <!-- Depth indicators side -->
+      <line x1="335" y1="184" x2="310" y2="175" stroke="#888" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="308" y="173" text-anchor="end" fill="#888" font-size="8" font-family="monospace">80mm</text>
+      <line x1="335" y1="269" x2="310" y2="280" stroke="#888" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="308" y="284" text-anchor="end" fill="#888" font-size="8" font-family="monospace">depth</text>
+
+      <!-- ── DIMENSION LINES (front view bottom) ── -->
+      <!-- Width dimension -->
+      <line x1="55" y1="420" x2="185" y2="420" stroke="#555" stroke-width="1"/>
+      <line x1="55" y1="415" x2="55" y2="425" stroke="#555" stroke-width="1"/>
+      <line x1="185" y1="415" x2="185" y2="425" stroke="#555" stroke-width="1"/>
+      <text x="120" y="435" text-anchor="middle" fill="#aaa" font-size="10" font-family="monospace">~130mm lebar</text>
+
+      <!-- Height dimension -->
+      <line x1="30" y1="58" x2="30" y2="353" stroke="#555" stroke-width="1"/>
+      <line x1="25" y1="58" x2="35" y2="58" stroke="#555" stroke-width="1"/>
+      <line x1="25" y1="353" x2="35" y2="353" stroke="#555" stroke-width="1"/>
+      <text x="14" y="210" text-anchor="middle" fill="#aaa" font-size="10" font-family="monospace" transform="rotate(-90,14,210)">~300mm tinggi</text>
+
+      <!-- Title robot name -->
+      <text x="250" y="480" text-anchor="middle" fill="#4fc3f7" font-size="16" font-family="monospace" font-weight="bold">AI VOICE ROBOT</text>
+      <text x="250" y="498" text-anchor="middle" fill="#555" font-size="11" font-family="monospace">v1.0 — Seeed XIAO ESP32</text>
+
+      <!-- Material note -->
+      <rect x="90" y="510" width="320" height="32" rx="8" fill="#1a1d27"/>
+      <text x="250" y="525" text-anchor="middle" fill="#888" font-size="10" font-family="monospace">Material: PLA / PETG 3D Print  |  Finish: Matte White</text>
+      <text x="250" y="537" text-anchor="middle" fill="#888" font-size="10" font-family="monospace">Sambungan: M2/M3 Brass Insert  |  Akses: Panel belakang</text>
+    </svg>
+  </div>
+
+  <!-- ══════════ RIGHT PANELS ══════════ -->
+  <div style="display:flex; flex-direction:column; gap:20px; min-width:340px; max-width:400px;">
+
+    <!-- Component placement -->
+    <div class="panel">
+      <h2>Penempatan Komponen</h2>
+      <table>
+        <thead>
+          <tr><th>Komponen</th><th>Lokasi</th><th>Bagian</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>OLED 0.96"</td>
+            <td>Wajah depan (mata)</td>
+            <td><span class="badge badge-head">Kepala</span></td>
+          </tr>
+          <tr>
+            <td>Mikrofon</td>
+            <td>Bawah layar / hidung</td>
+            <td><span class="badge badge-head">Kepala</span></td>
+          </tr>
+          <tr>
+            <td>Kamera (opsional)</td>
+            <td>Atas layar / dahi</td>
+            <td><span class="badge badge-head">Kepala</span></td>
+          </tr>
+          <tr>
+            <td>Speaker 3W</td>
+            <td>Grille depan badan</td>
+            <td><span class="badge badge-body">Badan</span></td>
+          </tr>
+          <tr>
+            <td>XIAO ESP32</td>
+            <td>Dalam badan (tengah)</td>
+            <td><span class="badge badge-body">Badan</span></td>
+          </tr>
+          <tr>
+            <td>Amplifier MAX98357</td>
+            <td>Dalam badan (atas)</td>
+            <td><span class="badge badge-body">Badan</span></td>
+          </tr>
+          <tr>
+            <td>Baterai Li-Po</td>
+            <td>Sisi kanan badan</td>
+            <td><span class="badge badge-body">Badan</span></td>
+          </tr>
+          <tr>
+            <td>LED Strip (aksen)</td>
+            <td>Ring kaki &amp; base</td>
+            <td><span class="badge badge-base">Kaki/Base</span></td>
+          </tr>
+          <tr>
+            <td>Servo Motor (opsional)</td>
+            <td>Sendi leher</td>
+            <td><span class="badge badge-extra">Tambahan</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Dimensions -->
+    <div class="panel">
+      <h2>Dimensi Rekomendasi</h2>
+      <div class="dims">
+        <div class="dim-card">
+          <div class="label">Tinggi total</div>
+          <div class="value">~300 mm</div>
+        </div>
+        <div class="dim-card">
+          <div class="label">Lebar badan</div>
+          <div class="value">~130 mm</div>
+        </div>
+        <div class="dim-card">
+          <div class="label">Tinggi kepala</div>
+          <div class="value">~100 mm</div>
+        </div>
+        <div class="dim-card">
+          <div class="label">Kedalaman</div>
+          <div class="value">~80 mm</div>
+        </div>
+        <div class="dim-card">
+          <div class="label">Base platform</div>
+          <div class="value">~180×80 mm</div>
+        </div>
+        <div class="dim-card">
+          <div class="label">Ketebalan dinding</div>
+          <div class="value">2.5–3 mm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Print notes -->
+    <div class="panel">
+      <h2>Catatan 3D Printing</h2>
+      <ul class="notes">
+        <li>Material: <strong>PLA+</strong> atau PETG, warna putih</li>
+        <li>Kepala &amp; badan: cetak terpisah, sambung dengan M2 insert</li>
+        <li>Buat lubang akses belakang untuk USB-C charging</li>
+        <li>Grille speaker: lubang Ø 2mm grid 4mm</li>
+        <li>Diffuser mata: akrilik bening 2mm + OLED di belakang</li>
+        <li>Gunakan <strong>infill 20%</strong> untuk kepala (ringan)</li>
+        <li>Gunakan <strong>infill 30%</strong> untuk base (stabil)</li>
+        <li>Support: diperlukan di area leher &amp; kaki</li>
+        <li>Finishing: amplas 400→800 grit + cat semprot matte</li>
+      </ul>
+    </div>
+
+    <!-- Bill of materials extra -->
+    <div class="panel">
+      <h2>Komponen Tambahan untuk Casing</h2>
+      <ul class="notes">
+        <li>M2×4mm brass insert + baut (12 pcs)</li>
+        <li>Akrilik bening 2mm (80×60mm untuk mata)</li>
+        <li>Li-Po 3.7V 1000–2000mAh + modul TP4056</li>
+        <li>LED WS2812B (aksen kaki, ~6 LED)</li>
+        <li>Servo SG90 untuk gerak kepala (opsional)</li>
+        <li>Kabel flat 10cm (kepala → badan)</li>
+        <li>Magnet neodymium Ø6mm (tutup panel)</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<p style="text-align:center; color:#333; margin-top:40px; font-size:0.8rem; font-family:monospace;">
+  desain-ai-voice · robot casing v1.0 · 2026
+</p>
+</body>
+</html>
